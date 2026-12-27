@@ -1,130 +1,91 @@
 <div align="center">
 
-# FoturVPN Routing
+# FoturVPN · Маршрутизация
 
-**Маршрутизация для Happ и INCY**
+**Выберите приложение. Для повседневного использования подойдёт DEFAULT.**
 
-Выберите профиль: российские и белорусские ресурсы — напрямую, нужные сервисы — через VPN, нежелательный трафик — блокируется.
+[![Состояние проверки](https://github.com/Woonze/foturvpn-routing/actions/workflows/update-geodata.yml/badge.svg)](https://github.com/Woonze/foturvpn-routing/actions/workflows/update-geodata.yml)
 
-![Happ](https://img.shields.io/badge/Happ-поддерживается-4776E6?style=for-the-badge)
-![INCY](https://img.shields.io/badge/INCY-поддерживается-168A68?style=for-the-badge)
-![Hiddify](https://img.shields.io/badge/Hiddify-настройки-7357D5?style=for-the-badge)
-![Profiles](https://img.shields.io/badge/профили-DEFAULT_%7C_WHITELIST_%7C_JSONSUB-555?style=for-the-badge)
-
-[Быстрая установка](#быстрый-старт) · [Профили](#профили) · [Правила](#что-куда-направляется) · [Обновления](#обновление-списков)
+[Установка](#установка) · [Правила](#правила) · [Профили](#профили) · [Обновление](#обновление) · [Wiki](https://fotur.gitbook.io/fotur-vpn/marshrutizaciya)
 
 </div>
 
----
+## Установка
 
-## 📲 Готовые ссылки для приложений
+Если вы уже пользуетесь подпиской FoturVPN в Happ или INCY, **сначала обновите подписку**. Проверьте, появился ли профиль **FoturVPN**. Если профиль уже активен, повторный импорт не нужен.
 
-Откройте ссылку на устройстве, где установлено нужное приложение. Она ведёт на страницу FoturVPN в Vercel и передаёт настройки в приложение.
+| Приложение | Действие | Как получить обновления |
+|:--|:--|:--|
+| **Happ** | [Открыть в Happ ↗](https://happ-link-two.vercel.app/) | Обновите подписку FoturVPN или снова откройте ссылку |
+| **INCY** | [Открыть в INCY ↗](https://incy-sigma.vercel.app/) | Проверьте «Источник обновлений» в профиле. Интервал по умолчанию составляет 24 часа |
+| **Hiddify** | [Скачать FoturVPN.json ↓](https://hiddify-link.vercel.app/FoturVPN.json) | [Импортируйте файл правил](#hiddify) заново при изменении состава правил |
 
-| Приложение | Готовая ссылка | Файлы и настройки |
-|---|---|---|
-| **Happ** | [Установить FoturVPN](https://clck.ru/3WZCbn) | [Профили Happ](#профили-happ) |
-| **INCY** | [Установить FoturVPN](https://clck.ru/3WZCd7) | [Профили INCY](#профили-incy) |
-| **Hiddify** | [Скачать FoturVPN.json](https://hiddify-link.vercel.app/FoturVPN.json) | [Как импортировать](#hiddify) |
+> Маршрутизация задаёт путь трафика. Для подключения к VPN нужна действующая подписка. Если переход из Telegram не сработал, откройте страницу в Safari или Chrome.
 
-Для Hiddify доступен полный JSON-файл настроек. Скачайте его и импортируйте через **Настройки → Config Options → ⋮ → Import from file**.
+**Happ.** Подтвердите добавление. Если профиль не включился, откройте меню подписки → «Маршрутизация» → «Копировать из» → FoturVPN. При ручной установке кнопка «Скопировать ссылку» поможет открыть профиль из буфера обмена.
 
----
-
-## 🚀 Быстрый старт
-
-1. Выберите своё приложение и профиль **DEFAULT**.
-2. Откройте файл **DEEPLINK** на устройстве с установленным приложением.
-3. Если GitHub показывает текст ссылки, скопируйте строку `happ://` или `incy://` и откройте её на этом же устройстве.
-
-| Приложение | Рекомендуемый профиль | JSON |
-|---|---|---|
-| **Happ** | [Установить DEFAULT](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/HAPP/DEFAULT.DEEPLINK) | [Открыть JSON](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/HAPP/DEFAULT.JSON) |
-| **INCY** | [Установить DEFAULT](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/INCY/DEFAULT.DEEPLINK) | [Открыть JSON](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/INCY/DEFAULT.JSON) |
-
-> Deeplink импортирует настройки в приложение. Чтобы получить изменения, внесённые в профиль позднее, импортируйте его заново.
+**INCY.** Подтвердите импорт. В разделе «Источник обновлений» должен появиться [адрес профиля](https://incy-sigma.vercel.app/DEFAULT.JSON). Если его нет, откройте основную кнопку ещё раз. Разовый импорт на странице предназначен для старых версий.
 
 ### Hiddify
 
-[Скачайте `FoturVPN.json`](https://hiddify-link.vercel.app/FoturVPN.json), затем импортируйте его в приложении:
+[Скачать правила FoturVPN.json](https://hiddify-link.vercel.app/FoturVPN.json) · [Открыть пошаговую инструкцию](https://hiddify-link.vercel.app/)
 
-1. Откройте **Настройки → Config Options (Параметры конфигурации)**.
-2. В меню **⋮** выберите **Import from file (Импорт из файла)**.
-3. Выберите скачанный файл и подтвердите импорт.
+1. В Hiddify 5.9.15 откройте **Настройки → Маршрутизация → ⋮**.
+2. Выберите **Сохранить правила в файл**. Так можно вернуть свой список после замены.
+3. Выберите **Импортировать правила из файла** и укажите скачанный `FoturVPN.json`.
+4. Проверьте, что появились **пять правил FoturVPN**. Переподключитесь к VPN.
 
-JSON содержит полный экспорт настроек приложения, включая правила маршрутизации. Не добавляйте его через кнопку `+` в разделе VPN-профилей: используйте именно **Config Options**.
+Используйте меню маршрутизации. Кнопка «+» добавляет VPN-профиль, а общий импорт Config Options пропускает список правил. Если файл получил окончание `.json.txt`, уберите `.txt`. При отсутствии меню импорта проверьте версию приложения.
 
-Если устройство сохранило файл как `FoturVPN.json.txt`, переименуйте его в `FoturVPN.json` перед импортом. В имени должно остаться только одно расширение `.json`.
+Файл содержит только правила. DNS, режим VPN, общий доступ к подключению и параметры TLS сохраняются. Если вы загружали старый полный файл настроек, проверьте «Общий доступ к подключению» и выключите его, если он вам не нужен. Приоритет встроенных правил Hiddify и выбранный регион могут повлиять на результат.
 
-Конфиг использует действия `direct`, `proxy` и `block`:
+## Правила
 
-- **Напрямую (`direct`)** — частные сети, российские домены и IP, белые списки, Apple, Microsoft и выбранные игровые сервисы.
-- **Через VPN (`proxy`)** — Google Play, GitHub, YouTube и Telegram; Twitch Ads также направляется через VPN.
-- **Блокируется (`block`)** — реклама, телеметрия Windows и публичные BitTorrent DHT.
-- **Остальной трафик** — идёт через VPN, если для него нет отдельного правила.
+| В DEFAULT | Примеры |
+|:--|:--|
+| **Напрямую** | Локальные сети, выбранные ресурсы России и Беларуси, Apple, Microsoft, Steam, Epic Games, Riot, Faceit и основная часть Twitch |
+| **Через VPN** | YouTube, Telegram, GitHub, Google Play, ряд доменов Twitch, канал уведомлений Android и трафик без совпадений |
+| **Блокировка** | Отдельные рекламные домены, часть телеметрии Microsoft и домены из списка BitTorrent |
 
-Импорт полного JSON в Hiddify может заменить соответствующие текущие параметры приложения.
+**[Проверить внешний IP через VPN ↗](https://happ-link-two.vercel.app/ip)**
 
-## 🎛 Профили
+Сравните адрес с выходным IP вашего сервера. В DEFAULT у этой страницы есть явный маршрут через VPN. На 2ip.ru, ifconfig.me и ipify.org вы можете увидеть IP провайдера, поскольку эти сайты открываются напрямую. Одна проверка показывает путь только до выбранного сайта.
 
-Профили доступны для [Happ](#профили-happ) и [INCY](#профили-incy). Логика маршрутизации у них одинаковая.
+В Happ и INCY приоритет правил — **блокировка → VPN → напрямую**. Если домен не совпал, профиль проверяет IP. Для прямого трафика используется Яндекс DNS (77.88.8.8), для трафика через VPN — Google DNS (8.8.8.8), оба по DoH. Блокировка рекламы частичная. Для сохранения уведомлений Windows мы используем точечный список вместо широкой категории win-spy.
 
-### Профили Happ
+## Профили
 
-| Профиль | Для чего | Deeplink | JSON |
-|---|---|---|---|
-| **DEFAULT** | Готовые правила на каждый день | [Установить](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/HAPP/DEFAULT.DEEPLINK) | [Посмотреть](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/HAPP/DEFAULT.JSON) |
-| **WHITELIST** | Направлять напрямую только разрешённые домены и IP, остальное — через VPN | [Установить](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/HAPP/WHITELIST.DEEPLINK) | [Посмотреть](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/HAPP/WHITELIST.JSON) |
-| **JSONSUB** | Базовый профиль для конфигурации, где правила задаются отдельно | [Установить](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/HAPP/JSONSUB.DEEPLINK) | [Посмотреть](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/HAPP/JSONSUB.JSON) |
+| Режим | Назначение | Happ | INCY |
+|:--|:--|:--|:--|
+| **DEFAULT** | На каждый день | [Открыть](https://happ-link-two.vercel.app/) · [JSON](HAPP/DEFAULT.JSON) | [Открыть](https://incy-sigma.vercel.app/) · [JSON](INCY/DEFAULT.JSON) |
+| **WHITELIST** | Напрямую идут частные сети и белый список. Блокировки сохраняются | [Скопировать ссылку](HAPP/WHITELIST.DEEPLINK) · [JSON](HAPP/WHITELIST.JSON) | [Скопировать ссылку](INCY/WHITELIST.DEEPLINK) · [JSON](INCY/WHITELIST.JSON) |
+| **JSONSUB** | Для подписки с собственными правилами. Все шесть списков пусты | [Скопировать ссылку](HAPP/JSONSUB.DEEPLINK) · [JSON](HAPP/JSONSUB.JSON) | [Скопировать ссылку](INCY/JSONSUB.DEEPLINK) · [JSON](INCY/JSONSUB.JSON) |
 
-### Профили INCY
+Файлы DEEPLINK содержат текст для разового импорта. Скопируйте строку целиком и откройте в соответствующем приложении. Для INCY есть отдельная [ссылка автообновления](INCY/DEFAULT.AUTO).
 
-| Профиль | Для чего | Deeplink | JSON |
-|---|---|---|---|
-| **DEFAULT** | Готовые правила на каждый день | [Установить](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/INCY/DEFAULT.DEEPLINK) | [Посмотреть](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/INCY/DEFAULT.JSON) |
-| **WHITELIST** | Направлять напрямую только разрешённые домены и IP, остальное — через VPN | [Установить](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/INCY/WHITELIST.DEEPLINK) | [Посмотреть](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/INCY/WHITELIST.JSON) |
-| **JSONSUB** | Базовый профиль для конфигурации, где правила задаются отдельно | [Установить](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/INCY/JSONSUB.DEEPLINK) | [Посмотреть](https://raw.githubusercontent.com/Woonze/foturvpn-routing/main/INCY/JSONSUB.JSON) |
+## Обновление
 
-## 🧭 Что куда направляется
+[GitHub Actions](https://github.com/Woonze/foturvpn-routing/actions/workflows/update-geodata.yml) ежедневно проверяет новые [GeoIP](https://github.com/hydraponique/roscomvpn-geoip) и [GeoSite](https://github.com/hydraponique/roscomvpn-geosite). Теги, контрольные суммы и охват доступны в [файле версий](geodata.lock.json). Списки SRS для Hiddify обновляются отдельно средствами приложения.
 
-| Профиль | Напрямую | Через VPN | Блокируется |
-|---|---|---|---|
-| **DEFAULT** | Частные сети, сайты и IP России/Беларуси, Apple, Microsoft, выбранные игровые сервисы, Twitch и Faceit | YouTube, Telegram, GitHub, Google Play, реклама Twitch и остальной трафик | Реклама, телеметрия Windows, публичные BitTorrent DHT |
-| **WHITELIST** | Частные сети и домены/IP из белых списков | Остальной трафик | Реклама, телеметрия Windows, публичные BitTorrent DHT |
-| **JSONSUB** | Задаётся внешними правилами | Задаётся внешними правилами | Задаётся внешними правилами |
+[Общая политика](policy.json) → [Сборка](scripts/update_geodata.py) → [Проверка выдачи](scripts/check_public.py)
 
-В профилях `DEFAULT` и `WHITELIST` порядок обработки правил: **BLOCK → PROXY → DIRECT**. Трафик, для которого нет отдельного правила, по умолчанию направляется через VPN.
+- **Happ** получает профиль из заголовка подписки. Страница установки тоже запрашивает актуальный DEFAULT.
+- **INCY** получает привязку к постоянному HTTPS-адресу и обычный профиль для совместимости. См. [Autorouting](https://docs.incy.cc/autorouting/).
+- **Hiddify** получает только JSON со списком правил. [Цифровые ключи](HIDDIFY/FoturVPN.json) соответствуют формату экспорта RouteRule в Hiddify 5.9.15.
+- Если источник временно недоступен, страницы используют резервную версию. Заголовок `X-Fotur-Source` показывает, откуда взят файл.
 
-## 🌐 DNS
+<details>
+<summary>Сборка и восстановление для разработчиков</summary>
 
-| Назначение | DNS-сервер | Протокол |
-|---|---|---|
-| Запросы для прямого трафика | Яндекс DNS · `77.88.8.8` | DoH |
-| Запросы для трафика через VPN | Google Public DNS · `8.8.8.8` | DoH |
+Для изменения правил отредактируйте `policy.json`. Пересоберите и проверьте профили перед отправкой изменений. Нужны Git и Python 3.9 или новее.
 
-## 🔄 Обновление списков
-
-Профили FoturVPN используют GeoIP- и Geosite-файлы из релизов авторитетных наборов данных:
-
-- [GeoIP](https://github.com/hydraponique/roscomvpn-geoip) — диапазоны IP-адресов.
-- [Geosite](https://github.com/hydraponique/roscomvpn-geosite) — домены, сгруппированные по категориям.
-
-GitHub Actions раз в неделю проверяет новые выпуски, обновляет ссылки в JSON-профилях и пересоздаёт deeplink-файлы. При отсутствии новых выпусков профили не меняются. [Открыть Actions](https://github.com/Woonze/foturvpn-routing/actions/workflows/update-geodata.yml) и запустить обновление можно вручную.
-
-## 📁 Структура репозитория
-
-```text
-HAPP/   Профили и deeplink-ссылки для Happ
-INCY/   Профили и deeplink-ссылки для INCY
-HIDDIFY/ Настройки маршрутизации для Hiddify
+```sh
+python3 -B scripts/update_geodata.py --locked
+python3 -B scripts/update_geodata.py --check
 ```
 
-Для Happ и INCY доступны три профиля: `.JSON` содержит настройки маршрутизации, `.DEEPLINK` — ссылку для импорта. Для Hiddify доступен полный JSON-файл настроек приложения.
+Без `--locked` сборка ищет новые версии. Если проверка охвата прервала обновление, сначала изучите состав изменений. Для подтверждённого изменения свыше 25% предусмотрен флаг `--reviewed`. Для отката восстановите проверенные версии `policy.json` и `geodata.lock.json` из истории и пересоберите с `--locked`, сохранив рост LastUpdated. После публикации запустите `python3 -B scripts/check_public.py`.
 
----
+[Страница Happ](https://github.com/Woonze/Happ-link) · [Страница INCY](https://github.com/Woonze/INCY-link) · [Страница Hiddify](https://github.com/Woonze/Hiddify-link)
 
-<div align="center">
-
-**FoturVPN · Ваш трафик — по вашим правилам**
-
-</div>
+</details>
