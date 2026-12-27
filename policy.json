@@ -1,0 +1,97 @@
+{
+  "common": {
+    "GlobalProxy": "true",
+    "RemoteDns": "8.8.8.8",
+    "DomesticDns": "77.88.8.8",
+    "RemoteDNSType": "DoH",
+    "RemoteDNSDomain": "https://8.8.8.8/dns-query",
+    "RemoteDNSIP": "8.8.8.8",
+    "DomesticDNSType": "DoH",
+    "DomesticDNSDomain": "https://77.88.8.8/dns-query",
+    "DomesticDNSIP": "77.88.8.8",
+    "DnsHosts": {
+      "lkfl2.nalog.ru": "213.24.64.175",
+      "lknpd.nalog.ru": "213.24.64.181"
+    },
+    "RouteOrder": "block-proxy-direct",
+    "DomainStrategy": "IPIfNonMatch",
+    "FakeDNS": "false"
+  },
+  "blockDomains": [
+    "telemetry.microsoft.com",
+    "vortex.data.microsoft.com",
+    "vortex-win.data.microsoft.com",
+    "events.data.microsoft.com",
+    "browser.events.data.msn.com",
+    "browser.pipe.aria.microsoft.com",
+    "mobile.pipe.aria.microsoft.com",
+    "watson.microsoft.com",
+    "watson.live.com",
+    "sqm.telemetry.microsoft.com.nsatc.net",
+    "ads.msn.com",
+    "ads1.msn.com",
+    "live.rads.msn.com"
+  ],
+  "blockSets": [
+    "torrent",
+    "category-ads"
+  ],
+  "profiles": {
+    "DEFAULT": {
+      "Name": "FoturVPN",
+      "UseChunkFiles": "true",
+      "DirectSites": [
+        "geosite:private",
+        "geosite:category-ru",
+        "geosite:whitelist",
+        "geosite:microsoft",
+        "geosite:apple",
+        "geosite:epicgames",
+        "geosite:riot",
+        "geosite:escapefromtarkov",
+        "geosite:steam",
+        "geosite:twitch",
+        "geosite:pinterest",
+        "geosite:faceit"
+      ],
+      "DirectIp": [
+        "geoip:private",
+        "geoip:direct"
+      ],
+      "ProxySites": [
+        "geosite:google-play",
+        "geosite:github",
+        "geosite:twitch-ads",
+        "geosite:youtube",
+        "geosite:telegram",
+        "domain:happ-link-two.vercel.app",
+        "domain:mtalk4.google.com",
+        "regexp:^alt[1-8]-mtalk\\.google\\.com$",
+        "domain:fcm.googleapis.com"
+      ],
+      "filter": true
+    },
+    "WHITELIST": {
+      "Name": "FoturVPN Whitelist",
+      "UseChunkFiles": "true",
+      "DirectSites": [
+        "geosite:private",
+        "geosite:whitelist"
+      ],
+      "DirectIp": [
+        "geoip:private",
+        "geoip:whitelist"
+      ],
+      "ProxySites": [],
+      "filter": true
+    },
+    "JSONSUB": {
+      "Name": "FoturVPN JSON",
+      "UseChunkFiles": "false",
+      "DirectSites": [],
+      "DirectIp": [],
+      "ProxySites": [],
+      "filter": false
+    }
+  }
+}

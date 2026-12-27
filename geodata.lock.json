@@ -1,0 +1,26 @@
+{
+  "geoip": {
+    "tag": "202612271009",
+    "sha256": "7b1d2228fea34c7a055404ea516a813c91d84b91f3cbe41d4152558214dc2b8c",
+    "coverage": {
+      "direct/v4": 49286724,
+      "direct/v6": 2847583669383652094645521874944,
+      "private/v4": 575932160,
+      "private/v6": 4325548445762957528983845422661369857,
+      "whitelist/v4": 219006,
+      "whitelist/v6": 0
+    }
+  },
+  "geosite": {
+    "tag": "202612050717",
+    "sha256": "e0677a9d8e8cda8190490edcb5045f23734cc27cba7de229d83bea7aa0fe429f",
+    "coverage": {
+      "category-ru": 60,
+      "github": 28,
+      "private": 130,
+      "telegram": 26,
+      "whitelist": 465,
+      "youtube": 177
+    }
+  }
+}

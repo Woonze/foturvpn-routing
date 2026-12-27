@@ -1,7 +1,6 @@
 {
   "Name": "FoturVPN Whitelist",
   "GlobalProxy": "true",
-  "UseChunkFiles": "true",
   "RemoteDns": "8.8.8.8",
   "DomesticDns": "77.88.8.8",
   "RemoteDNSType": "DoH",
@@ -10,14 +9,16 @@
   "DomesticDNSType": "DoH",
   "DomesticDNSDomain": "https://77.88.8.8/dns-query",
   "DomesticDNSIP": "77.88.8.8",
-  "Geoipurl": "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip@202612211026/release/geoip.dat",
-  "Geositeurl": "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite@202612050717/release/geosite.dat",
-  "LastUpdated": "1797858774",
   "DnsHosts": {
     "lkfl2.nalog.ru": "213.24.64.175",
     "lknpd.nalog.ru": "213.24.64.181"
   },
   "RouteOrder": "block-proxy-direct",
+  "DomainStrategy": "IPIfNonMatch",
+  "FakeDNS": "false",
+  "UseChunkFiles": "true",
+  "Geoipurl": "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip@202612271009/release/geoip.dat",
+  "Geositeurl": "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite@202612050717/release/geosite.dat",
   "DirectSites": [
     "geosite:private",
     "geosite:whitelist"
@@ -29,11 +30,22 @@
   "ProxySites": [],
   "ProxyIp": [],
   "BlockSites": [
-    "geosite:win-spy",
     "geosite:torrent",
-    "geosite:category-ads"
+    "geosite:category-ads",
+    "domain:telemetry.microsoft.com",
+    "domain:vortex.data.microsoft.com",
+    "domain:vortex-win.data.microsoft.com",
+    "domain:events.data.microsoft.com",
+    "domain:browser.events.data.msn.com",
+    "domain:browser.pipe.aria.microsoft.com",
+    "domain:mobile.pipe.aria.microsoft.com",
+    "domain:watson.microsoft.com",
+    "domain:watson.live.com",
+    "domain:sqm.telemetry.microsoft.com.nsatc.net",
+    "domain:ads.msn.com",
+    "domain:ads1.msn.com",
+    "domain:live.rads.msn.com"
   ],
   "BlockIp": [],
-  "DomainStrategy": "IPIfNonMatch",
-  "FakeDNS": "false"
+  "LastUpdated": "1798376969"
 }
