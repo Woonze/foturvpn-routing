@@ -17,7 +17,7 @@
   "DomainStrategy": "IPIfNonMatch",
   "FakeDNS": "false",
   "UseChunkFiles": "true",
-  "Geoipurl": "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip@202612271009/release/geoip.dat",
+  "Geoipurl": "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip@202612281116/release/geoip.dat",
   "Geositeurl": "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite@202612050717/release/geosite.dat",
   "DirectSites": [
     "geosite:private",
@@ -47,5 +47,5 @@
     "domain:live.rads.msn.com"
   ],
   "BlockIp": [],
-  "LastUpdated": "1798376969"
+  "LastUpdated": "1798494040"
 }
